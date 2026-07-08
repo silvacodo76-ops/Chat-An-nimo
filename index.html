@@ -8,31 +8,50 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
-<div class="logo"><h2>💬 Anônimo</h2></div>
-<div class="search"><input type="text" placeholder="Pesquisar conversa..."></div>
-<div class="conversations">
-<div class="conversation active"><div class="avatar">😀</div><div class="info"><h4>Maria</h4><p>Olá, tudo bem?</p></div><div class="meta"><span>09:42</span></div></div>
-<div class="conversation"><div class="avatar">😎</div><div class="info"><h4>Pedro</h4><p>Até mais!</p></div><div class="meta"><span>Ontem</span></div></div>
+<div class="app" data-estado-chat="idle">
+
+  <aside class="sidebar">
+    <div class="logo"><h2>💬 Anônimo</h2></div>
+
+    <div class="fila-painel">
+      <p id="statusFila" class="status-fila"></p>
+
+      <button id="btnBuscar" class="botao-primario tela-idle">Buscar conversa</button>
+
+      <button id="btnEncerrar" class="botao-secundario tela-buscando">Cancelar busca</button>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">😊</div>
+      <div><strong id="userName">Você</strong><br><small>Online</small></div>
+      <button onclick="window.logout()" class="botao-sair" title="Sair">⏻</button>
+    </div>
+  </aside>
+
+  <main class="chat">
+    <header class="chat-header">
+      <div class="avatar">🕵️</div>
+      <div>
+        <h3 id="chatHeaderTitle">Nenhuma conversa</h3>
+        <small id="chatHeaderStatus">Clique em "Buscar conversa" para começar</small>
+      </div>
+      <div class="chat-header-acoes tela-chat">
+        <button id="btnProximo" class="botao-secundario">Próximo ➜</button>
+      </div>
+    </header>
+
+    <section class="messages" id="messages"></section>
+
+    <form id="chatForm" class="chat-footer tela-chat">
+      <input id="messageInput" type="text" placeholder="Digite uma mensagem..." autocomplete="off">
+      <button id="sendBtn" type="submit">➤</button>
+    </form>
+  </main>
+
 </div>
-<div class="profile"><div class="avatar">😊</div><div><strong id="userName">Você</strong><br><small>Online</small></div></div>
-</aside>
-<main class="chat">
-<header class="chat-header"><div class="avatar">😀</div><div><h3>Maria</h3><small>Online</small></div></header>
-<section class="messages" id="messages">
-<div class="message received"><div class="bubble">Oi 👋<span>09:40</span></div></div>
-<div class="message sent"><div class="bubble">Tudo bem e você?<span>09:41</span></div></div>
-</section>
-<footer class="chat-footer">
-<button id="emojiBtn">😊</button>
-<button id="imageBtn">📷</button>
-<input id="messageInput" type="text" placeholder="Digite uma mensagem...">
-<button id="sendBtn">➤</button>
-</footer>
-</main>
-</div>
+
 <script type="module" src="js/firebaseConfig.js"></script>
 <script type="module" src="js/auth.js"></script>
 <script type="module" src="js/chat.js"></script>
-</body></html>
+</body>
+</html>
